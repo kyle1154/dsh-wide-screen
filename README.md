@@ -1,106 +1,71 @@
 # DSH Wide Screen
 
+[简体中文](README.md) | [English](README.en.md)
+
 [![Validate](https://github.com/kyle1154/dsh-wide-screen/actions/workflows/validate.yml/badge.svg)](https://github.com/kyle1154/dsh-wide-screen/actions/workflows/validate.yml)
 
-Three quality-of-life fixes for the DSH Web GUI, especially on large displays:
+面向 DSH Web GUI 的宽屏增强插件，尤其适合大尺寸显示器：
 
-- **Font sizes without the built-in ceiling.** Adds three rows to
-  **Settings → General**: *Text and UI*, *Code*, and *Terminal*. Pick a preset,
-  or choose **Custom…** and type any integer in range. The value is applied to
-  the content CSS variables (`--dsh-content-font-size`,
-  `--dsh-code-font-size`, `--dsh-terminal-font-size`) through the public theme
-  service, so it works beyond the built-in 22 / 16 / 20 px limits.
-- **Discoverable content width.** The conversation already supports dragging its
-  content width, but the handle only appeared on hover. This plugin keeps the
-  handle faintly visible (and fully visible on hover) so the resize affordance
-  can be found.
-- **Draggable composer height.** The input box auto-grows only up to 14 lines.
-  A subtle grip on the top edge of the composer can be dragged up to make long
-  prompts easier to review; double-click the grip to return to auto-grow.
+- **字号不再受内置上限限制。** 在 **设置 → 通用** 中新增三行：*正文与界面*、*代码*、*终端*。可以选择预设，或选择 **自定义…** 后输入范围内的任意整数。插件通过公开的 theme 服务把值写入内容 CSS 变量（`--dsh-content-font-size`、`--dsh-code-font-size`、`--dsh-terminal-font-size`），因此可以超过内置的 22 / 16 / 20 px 上限。
+- **更容易发现内容宽度把手。** 会话本身支持拖动内容宽度，但把手此前只在悬停时出现。本插件让把手保持淡色可见（悬停时完全显示），方便找到这个调整入口。
+- **可拖动输入框高度。** 输入框默认最多自动增高到 14 行。拖动输入框顶部边缘的把手，可以把它拉高，方便集中检查较长的提示词；双击把手即可恢复自动增高。
 
-The plugin is a **client-only bundle**: no native code, no background process,
-no network access, no host configuration. That makes the same package work on
-DSH Desktop (macOS, Windows, Linux) and in a browser through `dsh web`.
+插件是**纯客户端 bundle**：没有原生代码、后台进程、网络请求或宿主配置，因此同一个包可用于 DSH Desktop（macOS、Windows、Linux）以及通过 `dsh web` 打开的浏览器。
 
-## Behavior
+## 行为说明
 
-- **Follow built-in** (default) keeps the theme's setting untouched.
-- Presets: text 14 / 18 / 22 / 28 / 32 / 40 / 48 / 64 px; code 11–32 px;
-  terminal 13–32 px. Custom: text 10–200 px, code and terminal 8–96 px.
-- Values are stored per browser in `localStorage`
-  (`dsh.wide-screen.font-sizes.v1`) and survive reloads.
-- The built-in **Appearance → Font size** row and the `Cmd/Ctrl +/−`
-  shortcuts still cap themselves at 22 px; this plugin overrides the rendered
-  variables rather than those controls, so the built-in row has no visible
-  effect while a custom value is active.
-- The sidebar is deliberately untouched; its width still stops at the built-in
-  420 px.
-- **Composer height** is set by dragging the grip at the top edge of the input
-  card. Range: 48 px to min(70% of the viewport, 1200 px). The height is stored
-  per browser in `dsh.wide-screen.composer-height.v1`. Double-click the grip to
-  remove the override and return to the built-in 14-line auto-grow cap.
-- The composer grip appears only in the active conversation and is disabled for
-  touch input; drag with a mouse or pen.
-- Very large text can overflow tables or the composer; no hard layout limit is
-  imposed, and comfortable values are generally below ~64 px.
+- **跟随内置设置**（默认）不改变主题原有的字号设置。
+- 预设：正文 14 / 18 / 22 / 28 / 32 / 40 / 48 / 64 px；代码 11–32 px；终端 13–32 px。自定义：正文 10–200 px，代码和终端 8–96 px。
+- 设置按浏览器保存在 `localStorage`（`dsh.wide-screen.font-sizes.v1`），刷新后仍然保留。
+- 内置的 **外观 → 字号** 和 `Cmd/Ctrl +/−` 快捷键仍会把字号限制在 22 px；本插件覆盖的是最终渲染的 CSS 变量，而不是这些控件。因此自定义值生效时，内置字号行不会带来可见变化。
+- 侧边栏未做改动，宽度仍受内置 420 px 上限限制。
+- **输入框高度**：拖动输入框卡片顶部边缘的把手设置，范围是 48 px 到 min(视口高度的 70%, 1200 px)。高度按浏览器保存在 `dsh.wide-screen.composer-height.v1`。双击把手可移除覆盖，回到内置的 14 行自动增高。
+- 输入框把手只在活动会话中显示，触摸输入下禁用；请使用鼠标或触控笔拖动。
+- 字号过大时，表格或输入框可能溢出；插件不设硬性布局上限，舒适值通常在 64 px 以下。
 
-## Install
+## 安装
 
-End-user instructions for every platform are in [INSTALL.md](./INSTALL.md).
+各平台的完整说明见 [INSTALL.md](./INSTALL.md)。
 
-**From GitHub** — open **Plugins → Install third-party plugin** in DSH and paste
-the repository URL, or use the CLI:
+**从 GitHub 安装**：在 DSH 中打开 **插件 → 安装第三方插件**，粘贴仓库地址；或使用 CLI：
 
 ```sh
 dsh plugin --profile desktop add github:kyle1154/dsh-wide-screen
 ```
 
-Pin a release when you want a fixed version:
+需要固定版本时：
 
 ```sh
 dsh plugin --profile desktop add github:kyle1154/dsh-wide-screen#v1.2.0
 ```
 
-**From a local checkout** — paste the absolute path to this folder, or use the
-CLI with the folder or a `.tgz`:
+**从本地目录安装**：粘贴本目录的绝对路径，或用 CLI 安装该目录或 `.tgz`：
 
 ```sh
 dsh plugin --profile desktop add /absolute/path/to/wide-screen
 ```
 
-GUI install needs no terminal. The GUI and CLI both install into a DSH profile;
-the copy in the profile keeps working even if the checkout moves later.
+GUI 安装不需要终端。GUI 和 CLI 都会安装到某个 DSH profile；只要 profile 里的副本还在，即使本地目录之后移动，也不影响使用。
 
-## Distribution
+## 发布产物
 
-GitHub releases carry the same artifacts built from this folder:
-`local-wide-screen-1.2.0.tgz` (npm-compatible tarball) and
-`wide-screen-1.2.0.zip` (unpack-and-install folder). Both contain the same
-files. The package is still marked `private` so it cannot be published to npm
-by accident; npm publication is a separate step and would also rename
-`@local/wide-screen` to a public package name.
+GitHub Releases 提供与本目录一致的产物：
+`local-wide-screen-1.2.0.tgz`（npm 兼容 tarball）和
+`wide-screen-1.2.0.zip`（解压后安装的目录）。两者内容相同。包目前仍标记为 `private`，避免误发到 npm；npm 发布是单独步骤，届时会把 `@local/wide-screen` 改成公开包名。
 
-## Compatibility
+## 兼容性
 
-- Tested against DSH `0.2.2-rc.5`; `engines.dsh` is
-  `>=0.2.2-rc.5 <0.3.0`.
-- No `dsh.bundle.platforms` restriction, so every OS is allowed.
-- Settings rows use native `<select>` / `<input type="number">` elements and
-  stack on narrow screens; they do not rely on Electron-only APIs.
-- The content-width handles and the composer seat are supplied by the DSH
-  conversation UI; this plugin only changes their visibility/height and relies
-  on the stable `data-composer-card`, `data-input-scroll`, and
-  `data-content-phase` attributes. A future DSH UI refactor could require an
-  update.
+- 已针对 DSH `0.2.2-rc.5` 测试；`engines.dsh` 为 `>=0.2.2-rc.5 <0.3.0`。
+- 未设置 `dsh.bundle.platforms`，因此不限制操作系统。
+- 设置项使用原生 `<select>` / `<input type="number">`，在窄屏下自动堆叠，不依赖 Electron 专属 API。
+- 内容宽度把手和输入框区域由 DSH 会话 UI 提供；本插件只改变它们的可见性和高度，依赖 `data-composer-card`、`data-input-scroll`、`data-content-phase` 等稳定属性。未来 DSH UI 重构可能需要更新。
 
-## Repository
+## 仓库
 
 <https://github.com/kyle1154/dsh-wide-screen>
 
-Issues and pull requests are welcome. For a bug report, include the DSH version
-(shown in **Settings → About**), the OS, and whether the GUI runs in Desktop or
-through `dsh web`.
+欢迎提交 Issue 和 PR。报告 bug 时请附上 DSH 版本（**设置 → 关于**）、操作系统，以及使用的是 Desktop 还是 `dsh web`。
 
-## License
+## 许可证
 
-MIT — see [LICENSE](./LICENSE).
+MIT，见 [LICENSE](./LICENSE)。
