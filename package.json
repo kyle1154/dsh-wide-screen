@@ -38,6 +38,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "README.en.md",
     "INSTALL.md",
     "LICENSE",
     "scripts/*"
