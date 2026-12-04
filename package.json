@@ -1,0 +1,55 @@
+{
+  "name": "@local/wide-screen",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Larger, freely adjustable text, code, and terminal font sizes, visible content-width handles, and a draggable composer height.",
+  "license": "MIT",
+  "author": "kyle1154",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyle1154/dsh-wide-screen.git"
+  },
+  "homepage": "https://github.com/kyle1154/dsh-wide-screen#readme",
+  "bugs": {
+    "url": "https://github.com/kyle1154/dsh-wide-screen/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "font-size",
+    "wide-screen",
+    "composer"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    "scripts/*"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
+    }
+  }
+}
